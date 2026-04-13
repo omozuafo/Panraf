@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmacy Department | Panraf Hospital</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="tel:+2348000000000" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <link rel="icon" href="../img/logo/logo.png" type="image/png" />
+
+    <!-- Department Specific Styles -->
+    <style>
+      :root {
+        --dept-accent: #00C896;
+      }
+      
+      
+      /* Hero U1: Split 60/40 presentation */
+      .pharm-hero {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+      
+      .pharm-hero .row {
+        min-height: 100vh;
+      }
+
+      .text-pane {
+        padding: 8rem 4rem;
+        background: var(--bg-card);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-right: 1px solid var(--border-color);
+        z-index: 2;
+      }
+
+      .visual-pane {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 4rem;
+      }
+
+      .molecule-illustration {
+        width: 100%;
+        max-width: 500px;
+        position: relative;
+      }
+
+      .mol-node {
+        position: absolute;
+        background: var(--bg-card);
+        border: 4px solid var(--dept-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+        color: var(--text-main);
+        font-size: 1.5rem;
+      }
+
+      .mol-link {
+        position: absolute;
+        background: var(--dept-accent);
+        height: 2px;
+        transform-origin: 0 50%;
+        opacity: 0.5;
+        z-index: -1;
+      }
+      
+      /* Card Styling */
+      .rx-card {
+        background: var(--bg-card);
+        border-radius: 0.5rem;
+        border-top: 4px solid var(--dept-accent);
+        box-shadow: var(--shadow-sm);
+        padding: 2.5rem;
+        transition: transform 0.3s ease;
+        border: 1px solid var(--border-color);
+        border-top: 4px solid var(--dept-accent);
+      }
+      .rx-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,200,150,0.1);
+      }
+      
+      /* Stats U3: Vertical Bar Charts */
+      .chart-container {
+        height: 300px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 2rem 1rem 0;
+        border-bottom: 2px solid var(--border-color);
+        position: relative;
+      }
+      
+      .bar-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 15%;
+      }
+      
+      .chart-bar {
+        width: 100%;
+        background: linear-gradient(to top, var(--dept-accent), #4DB6AC);
+        border-radius: 4px 4px 0 0;
+        height: 0%; /* Javascript will animate this */
+        transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+      }
+      
+      .chart-bar:hover {
+        background: var(--text-main);
+      }
+      
+      .chart-value {
+        position: absolute;
+        top: -30px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.5rem;
+        color: var(--text-main);
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.5s 1s ease; /* Show after height animation */
+      }
+      
+      .chart-label {
+        margin-top: 1rem;
+        font-size: 0.8rem;
+        color: var(--text-main);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      
+      /* Process Node */
+      .process-wrapper {
+        position: relative;
+      }
+      
+      .process-wrapper::after {
+        content: ''; position: absolute;
+        top: 2rem; left: 10%; width: 80%;
+        height: 2px; border-top: 2px dashed var(--border-color);
+        z-index: 0;
+      }
+      
+      .step-bubble {
+        width: 5rem; height: 5rem;
+        background: var(--bg-card); border: 2px solid var(--dept-accent);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 1.5rem; position: relative; z-index: 1;
+        font-family: 'Outfit', sans-serif; font-size: 2.5rem; color: var(--text-main);
+        box-shadow: 0 0 0 10px var(--bg-body);
+      }
+      
+      @media (max-width: 991px) {
+        .text-pane { padding: 8rem 2rem 4rem; border-right: none; }
+        .pharm-hero .row { min-height: auto; }
+        .process-wrapper::after { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-effect">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../services.html">Services</a>
+            </li>
+            <li class="nav-item dropdown position-static">
+              <a
+                class="nav-link dropdown-toggle active"
+                href="#"
+                id="deptDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Departments
+              </a>
+              <div
+                class="dropdown-menu glass-dropdown mega-menu"
+                aria-labelledby="deptDropdown"
+              >
+
+                <div class="row g-3">
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="emergency.html"
+                      ><i class="fas fa-ambulance me-2 icon-aqua"></i>
+                      EMERGENCY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="admin-legal.html"
+                      ><i class="fas fa-user-tie me-2 icon-aqua"></i> ADMIN &
+                      LEGAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="nursing.html"
+                      ><i class="fas fa-user-nurse me-2 icon-aqua"></i>
+                      NURSING</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="laboratory.html"
+                      ><i class="fas fa-flask me-2 icon-aqua"></i> LAB</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="radiology.html"
+                      ><i class="fas fa-x-ray me-2 icon-aqua"></i> RADIOLOGY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="dental.html"
+                      ><i class="fas fa-tooth me-2 icon-aqua"></i> DENTAL</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="optometry.html"
+                      ><i class="fas fa-eye me-2 icon-aqua"></i> OPTOMETRY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="kitchen.html"
+                      ><i class="fas fa-utensils me-2 icon-aqua"></i> KITCHEN</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="pharmacy.html"
+                      ><i class="fas fa-pills me-2 icon-aqua"></i> PHARMACY</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="records.html"
+                      ><i class="fas fa-file-medical me-2 icon-aqua"></i>
+                      RECORDS</a
+                    >
+                  </div>
+                  <div class="col-lg-4 col-md-6">
+                    <a class="dropdown-item" href="sanitary.html"
+                      ><i class="fas fa-broom me-2 icon-aqua"></i> SANITARY</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html#doctors">Doctors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3">
+              <button
+                id="theme-toggle"
+                class="btn btn-sm btn-outline-aqua rounded-circle"
+              >
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-3">
+              <a
+                href="tel:+2348000000000"
+                class="btn btn-aqua glow-effect text-white rounded-pill px-4"
+                >Emergency</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- S1: Hero 60/40 Split -->
+    <header class="pharm-hero w-100 m-0 p-0">
+      <div class="row g-0 w-100">
+        <div class="col-lg-7 text-pane" data-aos="fade-right" data-aos-duration="1000">
+           <div class="mb-4">
+              <span class="badge bg-aqua-light text-aqua py-2 px-3 rounded-pill shadow-sm">CLINICAL DISPENSARY</span>
+           </div>
+           <h1 class="display-3 fw-bold mb-4">
+             Formulas for <br/><i>Healing</i>.
+           </h1>
+           <p class="lead text-muted mb-5" style="max-width: 500px;">
+             Our comprehensive inpatient and outpatient pharmacy ensures precise medication management, counseling, and swift prescription fulfillment.
+           </p>
+           <div>
+             <a href="#contact" class="btn btn-aqua btn-lg px-5 focus-ring text-white rounded-pill">Fulfill Prescription</a>
+             <a href="#inventory" class="btn btn-outline-aqua btn-lg px-4 ms-2 rounded-pill">Check Inventory</a>
+           </div>
+        </div>
+        <div class="col-lg-5 visual-pane" data-aos="fade-left" data-aos-duration="1200">
+           <!-- Decorative CSS Molecule Illustration -->
+           <div class="molecule-illustration" style="height: 400px;">
+              <!-- Central Node -->
+              <div class="mol-node" style="width: 100px; height: 100px; top: 150px; left: 200px; z-index: 2;"><i class="fas fa-prescription-bottle-alt text-aqua"></i></div>
+              
+              <!-- Child Nodes -->
+              <div class="mol-node" style="width: 70px; height: 70px; top: 30px; left: 100px;"><i class="fas fa-pills"></i></div>
+              <div class="mol-node" style="width: 60px; height: 60px; top: 100px; left: 350px;"><i class="fas fa-capsules"></i></div>
+              <div class="mol-node" style="width: 80px; height: 80px; top: 280px; left: 80px;"><i class="fas fa-tablets"></i></div>
+              <div class="mol-node" style="width: 50px; height: 50px; top: 270px; left: 300px;"><i class="fas fa-syringe"></i></div>
+              
+              <!-- Links (Hardcoded for visual effect) -->
+              <div class="mol-link" style="width: 140px; top: 65px; left: 135px; transform: rotate(38deg);"></div>
+              <div class="mol-link" style="width: 120px; top: 130px; left: 290px; transform: rotate(-15deg);"></div>
+              <div class="mol-link" style="width: 150px; top: 200px; left: 150px; transform: rotate(135deg);"></div>
+              <div class="mol-link" style="width: 90px; top: 200px; left: 270px; transform: rotate(55deg);"></div>
+           </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- S2: Dispensary Services -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="display-6 fw-bold">Core Pharmacy Services</h2>
+          <div class="divider mx-auto mt-3 bg-aqua"></div>
+        </div>
+        
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="rx-card h-100">
+              <i class="fas fa-clock fa-2x text-aqua mb-4"></i>
+              <h4 class="fw-bold">24/7 Outpatient Dispensing</h4>
+              <p class="small text-muted mt-3">Round-the-clock service for walk-in patients and post-discharge medication retrieval.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="rx-card h-100">
+              <i class="fas fa-bed fa-2x text-aqua mb-4"></i>
+              <h4 class="fw-bold">Inpatient Medication</h4>
+              <p class="small text-muted mt-3">Automated unit-dose dispensing systems managed in tandem with the nursing staff.</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="rx-card h-100">
+              <i class="fas fa-user-md fa-2x text-aqua mb-4"></i>
+              <h4 class="fw-bold">Clinical Consultations</h4>
+              <p class="small text-muted mt-3">Pharmacists review complex prescriptions for drug interactions and offer patient counseling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Inventory Highlights (Vertical Bar Charts) -->
+    <section class="py-6 section-bg" id="inventory">
+      <div class="container">
+        <div class="row justify-content-center">
+           <div class="col-lg-10">
+              <div class="p-5 bg-card border-0 rounded-3 shadow-sm hover-lift" data-aos="zoom-in">
+                 <div class="d-flex justify-content-between align-items-end mb-4 pb-3">
+                    <div>
+                       <h2 class="display-6 fw-bold m-0">Inventory Volume Index</h2>
+                       <p class="text-muted small m-0 mt-2">Monthly distribution of our most critical medical supplies.</p>
+                    </div>
+                    <div class="text-aqua fw-bold"><i class="fas fa-cubes me-2"></i>Fully Stocked</div>
+                 </div>
+                 
+                 <div class="chart-container" id="bar-chart-trigger">
+                    <!-- Bar 1 -->
+                    <div class="bar-wrapper">
+                       <div class="chart-bar" data-height="85">
+                          <span class="chart-value">85%</span>
+                       </div>
+                       <span class="chart-label mt-3">Antibiotics</span>
+                    </div>
+                    <!-- Bar 2 -->
+                    <div class="bar-wrapper">
+                       <div class="chart-bar" data-height="60">
+                          <span class="chart-value">60%</span>
+                       </div>
+                       <span class="chart-label mt-3">Analgesics</span>
+                    </div>
+                    <!-- Bar 3 -->
+                    <div class="bar-wrapper">
+                       <div class="chart-bar" data-height="95">
+                          <span class="chart-value">95%</span>
+                       </div>
+                       <span class="chart-label mt-3">IV Fluids</span>
+                    </div>
+                    <!-- Bar 4 -->
+                    <div class="bar-wrapper">
+                       <div class="chart-bar" data-height="40">
+                          <span class="chart-value">40%</span>
+                       </div>
+                       <span class="chart-label mt-3">Cardiac</span>
+                    </div>
+                    <!-- Bar 5 -->
+                    <div class="bar-wrapper">
+                       <div class="chart-bar" data-height="75">
+                          <span class="chart-value">75%</span>
+                       </div>
+                       <span class="chart-label mt-3">Diabetic</span>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Prescription Workflow -->
+    <section class="py-6">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="display-6 fw-bold">From Doctor to Patient</h2>
+          <div class="divider mx-auto mt-3 bg-aqua"></div>
+          <p class="text-muted mt-3 max-w-500 mx-auto">Our rigorous tracking guarantees you get the right medicine, at the right dosage, every time.</p>
+        </div>
+        
+        <div class="row pt-4 process-wrapper">
+          <div class="col-md-3 text-center mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+             <div class="step-bubble">1</div>
+             <h5 class="fw-bold">e-Prescription</h5>
+             <p class="small text-muted px-2">Doctor submits prescription digitally directly to our system.</p>
+          </div>
+          <div class="col-md-3 text-center mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+             <div class="step-bubble">2</div>
+             <h5 class="fw-bold">Verification</h5>
+             <p class="small text-muted px-2">Pharmacist checks for allergies and adverse drug interactions.</p>
+          </div>
+          <div class="col-md-3 text-center mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="300">
+             <div class="step-bubble">3</div>
+             <h5 class="fw-bold">Dispensing</h5>
+             <p class="small text-muted px-2">Accurate counting and secure packaging of the medication.</p>
+          </div>
+          <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="400">
+             <div class="step-bubble">4</div>
+             <h5 class="fw-bold">Counseling</h5>
+             <p class="small text-muted px-2">Final handover with instructions on dosage and side effects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: CTA Contact -->
+    <section id="contact" class="py-6 text-center position-relative section-stats">
+      <div class="container position-relative z-2">
+        <h2 class="display-4 fw-bold mb-4 text-white">Transfer Your Prescription</h2>
+        <p class="lead mx-auto mb-5 text-white-50" style="max-width: 600px;">
+          Refill your medication with our swift electronic request system. 
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#booking" class="btn btn-aqua text-white rounded-pill btn-lg px-5 focus-ring shadow-sm">Request Refill</a>
+          <a href="tel:+1234567890" class="btn btn-outline-light rounded-pill btn-lg px-5 focus-ring shadow-sm">Speak to Pharmacist</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="footer" class="bg-dark text-white pt-6 pb-3 position-relative">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+          <img src="../img/logo/logo.png" alt="Panraf Hospital Logo" class="me-2" style="height: 30px;" />
+          <span class="brand-text d-inline-block pt-1">Panraf<span class="text-aqua">Hospital</span></span>
+        </a>
+            <p class="text-muted mb-4">
+              Providing exceptional medical services with a touch of kindness.
+              Your health is our priority.
+            </p>
+            
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Our Locations</h5>
+            <ul class="list-unstyled text-muted d-flex flex-col gap-3">
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div class="text-white">
+                  <strong class="text-white">Headquarters</strong><br />
+                  <span class="text-muted">Nyanya, Phase 4, Abuja</span>
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div class="text-white">
+                  <strong class="text-white">Masaka Branch</strong><br />
+                  <span class="text-muted">Masaka, Nasarawa State</span>
+                </div>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="fas fa-map-marker-alt text-aqua mt-1"></i>
+                <div class="text-white">
+                  <strong class="text-white">Kurudu Branch</strong><br />
+                  <span class="text-muted">Kurudu, Abuja</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-4 text-white">Newsletter</h5>
+            <p class="text-muted">
+              Subscribe to get health tips and hospital updates.
+            </p>
+            <form class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email Address"
+              />
+              <button class="btn btn-aqua" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary my-5" />
+        <div class="text-center text-muted">
+          <small>&copy; 2025 Panraf Hospital. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+
+    <!-- Bar Chart Animation -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const bars = document.querySelectorAll('.chart-bar');
+        const values = document.querySelectorAll('.chart-value');
+        let animated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+          if(entries[0].isIntersecting && !animated) {
+            bars.forEach(bar => {
+              const h = bar.getAttribute('data-height');
+              bar.style.height = h + '%';
+            });
+            setTimeout(() => {
+               values.forEach(v => v.style.opacity = '1');
+            }, 1000); // fade in text after bars grow
+            animated = true;
+          }
+        }, { threshold: 0.5 });
+        
+        const trigger = document.getElementById('bar-chart-trigger');
+        if(trigger) observer.observe(trigger);
+      });
+    </script>
+  </body>
+</html>
